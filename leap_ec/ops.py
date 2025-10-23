@@ -174,11 +174,6 @@ def listiter_op(f):
 
         result = f(population, *args, **kwargs)
 
-        if not isinstance(result, collections.abc.Iterator):
-            raise ValueError(
-                f"Operator {f} produced a {type(result)} as output, but "
-                f"expected an iterator.")
-
         return result
 
     return typecheck_f
