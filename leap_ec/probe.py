@@ -210,8 +210,6 @@ class FitnessStatsCSVProbe(op.Operator):
 
         if self.job is not None:
             self.stream.write(str(self.job) + ', ')
-        for _, v in self.notes.items():
-            self.stream.write(str(v) + ', ')
 
         self.stream.write(str(generation) + ', ')
 
