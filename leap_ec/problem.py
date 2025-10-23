@@ -108,9 +108,9 @@ class ScalarProblem(Problem):
         # TODO then this can result in an infinite loop.  Add some error
         # handling for this.
         if self.maximize:
-            return first_fitness < second_fitness
-        else:
             return first_fitness > second_fitness
+        else:
+            return first_fitness < second_fitness
 
     def equivalent(self, first_fitness, second_fitness):
         """
