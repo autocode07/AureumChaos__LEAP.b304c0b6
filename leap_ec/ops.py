@@ -228,7 +228,7 @@ def iterlist_op(f):
 ##############################
 @curry
 @iteriter_op
-def evaluate(next_individual: Iterator) -> Iterator:
+def evaluate(next_individual: Iterator) ->Iterator:
     """ Evaluate and returns the next individual in the pipeline
 
     >>> from leap_ec.individual import Individual
@@ -251,7 +251,6 @@ def evaluate(next_individual: Iterator) -> Iterator:
     while True:
         individual = next(next_individual)
         individual.evaluate()
-
         yield individual
 
 
