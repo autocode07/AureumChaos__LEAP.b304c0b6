@@ -31,7 +31,8 @@ from leap_ec.probe import FitnessStatsCSVProbe
 @toolz.curry
 def max_value(df, time_col, metric_col):
     """Compute the best (highest) fitness value found across a group's 'metric_col' attribute."""
-    return pd.Series({'max_value': df[metric_col].max()})
+    max_val = df[metric_col].max()
+    return pd.Series({'max_value': max_val})
 
 
 ##############################
