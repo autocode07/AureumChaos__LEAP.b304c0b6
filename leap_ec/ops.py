@@ -914,25 +914,6 @@ def migrate(topology, emigrant_selector,
 
     @listlist_op
     def do_migrate(population: List) -> List:
-        current_subpop = context['leap']['current_subpopulation']
-
-        # Immigration
-        for imm in immigrants[current_subpop]:
-            # Do island-specific transformation
-            # For example, this callback might update the individuals 'problem'
-            # field to point to a new fitness function for the island, and
-            # re-evalute its fitness.
-            imm = customs_stamp(imm, current_subpop)
-            # Compete for a place in the new population
-            contestant = next(replacement_selector(population))
-            if imm > contestant:
-                # FIXME This is fishy!  What if there are two copies of
-                # contestant?  What if contestant.__eq()__ is not properly
-                # implemented?
-                population.remove(contestant)
-                population.append(imm)
-
-        immigrants[current_subpop] = []
 
         # Emigration
         if context['leap']['generation'] % migration_gap == 0:
@@ -951,7 +932,26 @@ def migrate(topology, emigrant_selector,
             # set the emigrant's decoder and/or problem to match the
             # new islan'ds decoder and/or problem.
 
+        immigrants[current_subpop] = []
+        current_subpop = context['leap']['current_subpopulation']
+
         return population
+
+        # Immigration
+        for imm in immigrants[current_subpop]:
+            # Do island-specific transformation
+            # For example, this callback might update the individuals 'problem'
+            # field to point to a new fitness function for the island, and
+            # re-evalute its fitness.
+            imm = customs_stamp(imm, current_subpop)
+            # Compete for a place in the new population
+            contestant = next(replacement_selector(population))
+            if imm > contestant:
+                # FIXME This is fishy!  What if there are two copies of
+                # contestant?  What if contestant.__eq()__ is not properly
+                # implemented?
+                population.remove(contestant)
+                population.append(imm)
 
     return do_migrate
 
